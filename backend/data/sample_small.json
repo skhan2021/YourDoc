@@ -1,0 +1,21 @@
+{
+  "description": "Toy example for hand verification (report section 5). 5 patients, 3 providers, 4 total slots, so one patient is always left out. Greedy gives the cheap clinic to the routine patient who arrived first; Gale-Shapley lets the urgent patient take it.",
+  "patients": [
+    { "id": "P1", "lat": 39.9650, "lng": -75.1700, "insurance": "medicaid",  "language": "english",  "urgency": 1 },
+    { "id": "P2", "lat": 39.9580, "lng": -75.1600, "insurance": "medicaid",  "language": "spanish",  "urgency": 3 },
+    { "id": "P3", "lat": 39.9520, "lng": -75.1900, "insurance": "medicare",  "language": "english",  "urgency": 2 },
+    { "id": "P4", "lat": 39.9950, "lng": -75.1500, "insurance": "uninsured", "language": "english",  "urgency": 2 },
+    { "id": "P5", "lat": 39.9560, "lng": -75.2000, "insurance": "private",   "language": "mandarin", "urgency": 1 }
+  ],
+  "providers": [
+    { "id": "D1", "name": "Northside Community Clinic", "lat": 39.9626, "lng": -75.1630,
+      "accepts": ["medicaid", "uninsured"], "languages": ["english", "spanish"], "capacity": 1,
+      "price": { "medicaid": 0, "uninsured": 20 } },
+    { "id": "D2", "name": "Central Urgent Care", "lat": 39.9900, "lng": -75.1550,
+      "accepts": ["medicaid", "medicare", "private", "uninsured"], "languages": ["english"], "capacity": 2,
+      "price": { "medicaid": 15, "medicare": 25, "private": 60, "uninsured": 120 } },
+    { "id": "D3", "name": "Westside Family Practice", "lat": 39.9530, "lng": -75.1940,
+      "accepts": ["medicaid", "medicare", "private"], "languages": ["english", "mandarin"], "capacity": 1,
+      "price": { "medicaid": 5, "medicare": 10, "private": 40 } }
+  ]
+}
