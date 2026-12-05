@@ -1,32 +1,20 @@
 """
-Min-cost max-flow matching.
+Min-cost max-flow matching (not implemented yet).
 
-Owner: Savannah (Optimization and Analysis) - TO BE IMPLEMENTED.
-
-Contract (keep this signature so the API and compare endpoint work):
+Interface used by the API and the compare endpoint:
 
     def min_cost_flow(instance: MatchingInstance, trace: bool = False) -> MatchResult
 
-What you get from `instance` (see matcher/cost.py):
+Input (see matcher/cost.py):
     instance.patients            list[Patient], in arrival order
-    instance.providers           list[Provider]  (.capacity = slots)
-    instance.edges[pid][did]     Edge(cost, miles) for every ELIGIBLE pair only
+    instance.providers           list[Provider] (.capacity = slots)
+    instance.edges[pid][did]     Edge(cost, miles) for every eligible pair
 
-What to return (see matcher/models.py):
-    MatchResult(
-        algorithm="min_cost_flow",
-        assignments=[Assignment(patient_id, provider_id, edge.cost, edge.miles), ...],
-        unmatched=[patient ids with no provider],
-        runtime_ms=...,
-        trace=[...]  # optional step log, e.g. one entry per augmenting path
-    )
+Output (see matcher/models.py):
+    MatchResult(algorithm="min_cost_flow", assignments=[...], unmatched=[...],
+                runtime_ms=..., trace=[...])    # trace is optional
 
-Suggested graph: source -> each patient (cap 1, cost 0)
-                 patient -> eligible provider (cap 1, cost = edge.cost)
-                 provider -> sink (cap = capacity, cost 0)
-Successive shortest paths with Bellman-Ford (or Dijkstra + potentials).
-
-Until this is written, the API reports min_cost_flow as "not implemented"
+Until it is implemented, the API reports min_cost_flow as "not implemented"
 and the other algorithms still run.
 """
 
@@ -37,4 +25,4 @@ from ..models import MatchResult
 
 
 def min_cost_flow(instance: MatchingInstance, trace: bool = False) -> MatchResult:
-    raise NotImplementedError("min_cost_flow is Savannah's - not implemented yet")
+    raise NotImplementedError("min_cost_flow is not implemented yet")

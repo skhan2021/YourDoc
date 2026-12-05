@@ -1,5 +1,6 @@
 import pytest
 
+import app as app_module
 from app import app
 from conftest import load_sample
 
@@ -53,6 +54,16 @@ def test_compare_runs_everything(client):
 def test_min_cost_flow_reports_not_implemented(client):
     resp = client.post("/api/match", json={**load_sample(), "algorithm": "min_cost_flow"})
     assert resp.status_code == 501
+
+
+def test_large_inputs_skip_min_cost_flow(client, monkeypatch):
+    monkeypatch.setitem(app_module.EDGE_LIMITS, "min_cost_flow", 3)
+    body = client.post("/api/compare", json=load_sample()).get_json()
+    by_name = {r["algorithm"]: r for r in body["results"]}
+    assert by_name["min_cost_flow"]["status"] == "skipped"
+    assert by_name["greedy"]["metrics"]["matched"] == 4  # the others still run
+    resp = client.post("/api/match", json={**load_sample(), "algorithm": "min_cost_flow"})
+    assert resp.status_code == 413
 
 
 def test_generate_is_repeatable_with_seed(client):

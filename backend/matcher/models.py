@@ -8,8 +8,6 @@ language:
     patient  = { id, lat, lng, insurance, language, urgency }
     provider = { id, lat, lng, accepts[], languages[], capacity, price{} }
     result   = { algorithm, assignments[], unmatched[], runtime_ms }
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations

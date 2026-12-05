@@ -18,4 +18,11 @@ ALGORITHMS = {
     "min_cost_flow": min_cost_flow,
 }
 
-__all__ = ["ALGORITHMS", "greedy_match", "gale_shapley", "min_cost_flow"]
+# Largest input (number of eligible patient-provider pairs) the API will
+# run each algorithm on, so a slow algorithm can't freeze the app on a big
+# request. Algorithms not listed have no limit.
+EDGE_LIMITS = {
+    "min_cost_flow": 100_000,
+}
+
+__all__ = ["ALGORITHMS", "EDGE_LIMITS", "greedy_match", "gale_shapley", "min_cost_flow"]

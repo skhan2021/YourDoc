@@ -35,8 +35,6 @@ Time complexity
     most P * D proposals, each costing O(log C) for the heap
     (C = largest capacity).
     Total: O(P * D * (log D + log C)). Space: O(P * D) for the lists.
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations

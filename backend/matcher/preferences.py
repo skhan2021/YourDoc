@@ -10,8 +10,6 @@ Providers rank patients by urgency (most urgent first), then distance
 
 Every comparison ends in a tie-breaker on id or arrival order, so the
 rankings are strict and the results are deterministic.
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations

@@ -1,10 +1,6 @@
 """
 Random test data around Philadelphia.
 
-PLACEHOLDER so the API and tests work today. Mo owns the real data
-generator - replace the body of generate() but keep its signature and
-the output format, and everything else keeps working.
-
     generate(num_patients, num_providers, seed) -> {"patients": [...], "providers": [...]}
 """
 

@@ -8,8 +8,6 @@ Checks run on ANY algorithm's result:
 
 Used by the tests, by the compare endpoint, and in the report to show
 that greedy and min-cost flow can be unstable while Gale-Shapley never is.
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations

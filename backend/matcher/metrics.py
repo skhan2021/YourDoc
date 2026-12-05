@@ -2,10 +2,6 @@
 Summary numbers for one algorithm's result, used by the compare endpoint
 and the comparison table in the UI.
 
-Savannah's benchmark script can reuse summarize() instead of
-recomputing these.
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations

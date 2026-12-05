@@ -69,7 +69,11 @@ def main(path: Path) -> None:
             print(f"\n### {name}: not implemented yet")
             continue
         print(f"\n### {name}: step by step\n")
-        keys = ["step", "patient", "action", "provider", "result", "bumped", "reason"]
+        # Columns = every field any step logged, "step" first, so this works
+        # for whatever trace format an algorithm records.
+        keys = ["step"]
+        for t in result.trace:
+            keys += [k for k in t if k not in keys]
         print(table(keys, [[t.get(k, "") for k in keys] for t in result.trace]))
         print("\nFinal matching: " + ", ".join(f"{a.patient}->{a.provider}" for a in result.assignments)
               + (f"; unmatched: {', '.join(result.unmatched)}" if result.unmatched else ""))

@@ -13,8 +13,6 @@ Endpoints (all JSON):
          body: {"patients": [...], "providers": [...], "params": {...}}
 
 Run:  python app.py   (serves on http://localhost:5000)
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations
@@ -26,7 +24,7 @@ from flask import Flask, jsonify, request
 
 from data.generator import generate
 from matcher import CostParams, MatchingInstance, ValidationError, parse_instance
-from matcher.algorithms import ALGORITHMS
+from matcher.algorithms import ALGORITHMS, EDGE_LIMITS
 from matcher.metrics import summarize
 
 SAMPLE_PATH = Path(__file__).parent / "data" / "sample_small.json"
@@ -50,6 +48,15 @@ def allow_frontend(response):
 
 class BadRequest(Exception):
     pass
+
+
+class TooLarge(Exception):
+    """The input is too big for this algorithm to finish in a few seconds."""
+
+
+@app.errorhandler(TooLarge)
+def too_large(exc):
+    return jsonify({"error": str(exc)}), 413
 
 
 @app.errorhandler(BadRequest)
@@ -79,6 +86,10 @@ def _build_instance(body: dict) -> MatchingInstance:
 
 def _run(name: str, instance: MatchingInstance, trace: bool) -> dict:
     """Run one algorithm and attach its summary numbers."""
+    limit = EDGE_LIMITS.get(name)
+    if limit is not None and instance.num_edges > limit:
+        raise TooLarge(f"{name} is limited to {limit:,} eligible patient-provider pairs "
+                       f"in the API (this input has {instance.num_edges:,}); use fewer patients or providers")
     result = ALGORITHMS[name](instance, trace=trace)
     out = result.to_dict(include_trace=trace)
     out["metrics"] = summarize(instance, result)
@@ -136,6 +147,8 @@ def compare():
             results.append(_run(name, instance, trace=False))
         except NotImplementedError:
             results.append({"algorithm": name, "status": "not_implemented"})
+        except TooLarge as exc:
+            results.append({"algorithm": name, "status": "skipped", "reason": str(exc)})
     return jsonify({"params": instance.params.to_dict(), "results": results})
 
 

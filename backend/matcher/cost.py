@@ -6,8 +6,6 @@ the same precomputed table, so they are compared on exactly the same
 numbers.
 
     cost(p, d) = price_d(insurance_p) + alpha * miles(p, d) + beta * [no shared language]
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations
@@ -28,7 +26,7 @@ class CostParams:
            so it can be added to the price).
     beta:  dollar penalty when patient and provider share no language.
 
-    PLACEHOLDER VALUES - the team picks the final ones together.
+    These are defaults; a request can override them with "params".
     """
 
     alpha: float = 2.0

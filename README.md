@@ -13,21 +13,31 @@ Each patient has a location, insurance, language and urgency. Each provider has 
 | Member | Role |
 |---|---|
 | Sajed | Matching and Backend: models, cost function, greedy, Gale-Shapley, Flask API, tests |
-| Savannah | Optimization and Analysis: min-cost max-flow, brute-force checker, benchmarks |
-| Mo | Data, Frontend and Delivery: data generator, React map UI, hosting, demo video |
+| Savannah | Optimization and Analysis: min-cost max-flow, benchmarks and results analysis |
+| Mo | Data, Frontend and Delivery: React frontend, data generator, hosting, demo video |
 
 ## Structure
 
 ```
 backend/    Flask API and matching algorithms (see backend/README.md)
-frontend/   React app (Mo)
+frontend/   React app that calls the backend (see frontend/README.md)
 report/     Project report
 ```
 
 ## Quick start
 
+Run the backend and the frontend in two terminals.
+
 ```bash
+# Terminal 1: backend
 cd backend
 pip install -r requirements.txt
-python app.py      # http://localhost:5000
+python app.py                # http://localhost:5000
+
+# Terminal 2: frontend
+cd frontend
+npm install
+npm run dev                  # open the URL it prints (usually http://localhost:5173)
 ```
+
+Tests: `cd backend && python -m pytest -q`. Step-by-step toy example for the report: `python backend/scripts/run_toy.py`.

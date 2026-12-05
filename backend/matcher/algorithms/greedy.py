@@ -22,8 +22,6 @@ Time complexity
     O(P * D): each of P patients scans at most D eligible providers.
     (Building the cost table beforehand is also O(P * D).)
     Space: O(D) for remaining capacities.
-
-Owner: Sajed (Matching and Backend)
 """
 
 from __future__ import annotations
