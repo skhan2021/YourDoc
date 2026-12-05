@@ -69,7 +69,10 @@ def main(path: Path) -> None:
             print(f"\n### {name}: not implemented yet")
             continue
         print(f"\n### {name}: step by step\n")
-        keys = ["step", "patient", "action", "provider", "result", "bumped", "reason"]
+        if name == "min_cost_flow":
+            keys = ["step", "path", "path_cost", "patients_matched"]
+        else:
+            keys = ["step", "patient", "action", "provider", "result", "bumped", "reason"]
         print(table(keys, [[t.get(k, "") for k in keys] for t in result.trace]))
         print("\nFinal matching: " + ", ".join(f"{a.patient}->{a.provider}" for a in result.assignments)
               + (f"; unmatched: {', '.join(result.unmatched)}" if result.unmatched else ""))
