@@ -48,12 +48,15 @@ def test_compare_runs_everything(client):
     by_name = {r["algorithm"]: r for r in body["results"]}
     assert by_name["greedy"]["metrics"]["matched"] == 4
     assert by_name["gale_shapley"]["metrics"]["blocking_pairs"] == 0
-    assert by_name["min_cost_flow"].get("status") == "not_implemented"
+    flow = by_name["min_cost_flow"]["metrics"]
+    greedy = by_name["greedy"]["metrics"]
+    assert flow["matched"] == 4
+    assert flow["total_cost"] <= greedy["total_cost"]
 
 
 def test_min_cost_flow_reports_not_implemented(client):
     resp = client.post("/api/match", json={**load_sample(), "algorithm": "min_cost_flow"})
-    assert resp.status_code == 501
+    assert resp.status_code == 200
 
 
 def test_large_inputs_skip_min_cost_flow(client, monkeypatch):
